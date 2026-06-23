@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cam Book</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">
+        
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -1;
+            object-fit: cover;
+            opacity: 0.8; 
+        }
+
+        body {
+            color: #333;
+        }
+
+        header {
+            background: rgba(127, 179, 139, 0.95); 
+            padding: 3px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .cam{
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .nav-links {
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 900;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: 0.3s;
+            padding: 10px;
+        }
+
+        .nav-links li a:hover {
+            color: rgb(0, 0, 0);
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 5px;
+            transform: translateY(-3px);
+        }
+
+        .page{
+            padding: 60px 20px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.85);
+            margin: 30px auto;
+            max-width: 1200px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }0
+
+        .title, .section-title {
+            font-size: 38px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #001c54;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+        }
+
+        .card, .team-card {
+            background: rgba(255, 255, 255, 0.157);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 5px rgba(8, 148, 127, 0.408);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: none;
+        }
+
+        .card:hover, .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+
+        .card-img, .team-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: #ffe66bb5;
+        }
+
+        .team-img {
+            height: 200px;
+            width: 200px;
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            display: block;
+        }
+
+        .description {
+            font-size: 14px;
+            color: #5b0000;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #005a24;
+            margin-bottom: 15px;
+        }
+
+        .position {
+            color: #cfd4a0;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .detail-btn {
+            background-color: #0f3891;
+            color: rgb(255, 255, 255);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .detail-btn:hover {
+            background-color: #007f0f;
+            color: #fff6f6;
+        }
+
+        footer {
+            background-color: #000080;
+            color: rgb(255, 255, 255);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px;
+            }
+            .nav-links {
+                margin-top: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+                }
+    </style>
+</head>
+
+<body>
+
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="c:\Users\vthan\OneDrive\Desktop\Web Project\Menu\vdo_BG.mp4" type="video/mp4">
+    </video>
+
+    <header>
+        <div class="logo-container">
+            <h2>Cam Book</h2>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#homepage">Homepage</a></li>
+                <li><a href="#tales">Tales</a></li>
+                <li><a href="#category I">Category I</a></li>
+                <li><a href="#category II">Category II</a></li>
+                <li><a href="file:///C:/Users/vthan/OneDrive/Desktop/Web%20Project/Cam%20Book/about_us.html">About Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section id="homepage" class="row d-flex align-items-center ">
+            <div class="col-6" style="text-align: center;">
+            <p style="font-size: 60px; color: #bad319; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">Build your Future</p>
+            <p style="font-size: 50px; color: #1d0389; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">with Cam Book</p>
+            <p style="margin-left: 0.3cm; font-size: 20px; color: #ffffff; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">អានសៀវភៅកាន់តែច្រើន នាំអោយចម្រើនបញ្ញា </p>
+            <p style="margin-left: 0.3cm; font-size: 20px; color: #ffffff; font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;">ទោះសៀវភៅតម្លៃ ១ ដុល្លារ ក៌សុទ្ធតែជាចំណេះដឹង! </p>
+
+            </div>
+            
+
+
+            <div class="col-6 align-items-center p-8">
+                 <img  style="width: 100%; height: 1000px;" src="cover.png" alt="">
+            </div>
+
+        </section>
+
+        <section id="tales" class="page">
+            <h2 class="section-title">Knowledge For Children</h2>
+            <div class="grid-container">
+                <div class="card">
+                    <img src="Cam I/1.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿង កូនល្អមិនច្រណែនគេ</h6>
+                    <p class="price">$0.70</p>
+                    <a href="file:///C:/Users/vthan/OneDrive/Desktop/Web%20Project/Cam%20Book/details.html" style="color: #fff6f6;"><button class="detail-btn">Details</button></a>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/2.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿង កូនល្អត្រូវចេះជួយការងារផ្ទះ</h6>
+                    <p class="price">$1.00</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/3.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿង កូនល្អមិនខឹងម៉ែ</h6>
+                    <p class="price">$0.85</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/4.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿង កូនល្អមិនប្រើហិសង្សា</h6>
+                    <p class="price">$1.20</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/5.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿ​​ង កូនល្អមិនប្រើហិសង្សា</h6>
+                    <p class="price">$1.00</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+                
+                <div class="card">
+                    <img src="Cam I/6.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿ​​ង កូនល្អត្រូវចេះអត់ធ្មត់</h6>
+                    <p class="price">$0.70</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/7.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿ​​ង កូនល្អមិនស្អប់គេ</h6>
+                    <p class="price">$0.80</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/8.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿ​​ង កូនល្អមិនខ្ជះខ្ជាយ</h6>
+                    <p class="price">$1.25</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/9.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿ​​ង កូនល្អមិនលួចរបស់គេ</h6>
+                    <p class="price">$1.05</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/1.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿ​​ង កូនល្អមិនច្រណែនគេ</h6>
+                    <p class="price">$1.25</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+             </div>
+  
+        </section>
+
+        <section id="category I" class="page">
+            <h2 class="section-title">Manga And Anime Novels</h2>
+            <div class="grid-container">
+                <div class="card">
+                    <img src="Cam I/10.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">To Be Hero X</h6>
+                    <p class="price">$2.25</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/11.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">Oshi no Ko</h6>
+                    <p class="price">$3.00</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/12.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">Rock Is a Lady's Modesty</h6>
+                    <p class="price">$3.75</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/13.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">Secrets of the Silent Witch</h6>
+                    <p class="price">$20.00</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/14.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">Witch Hat Atelier</h6>
+                    <p class="price">$11.25</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/15.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">Chainsaw Man</h6>
+                    <p class="price">$25.20</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/16.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">Mashle</h6>
+                    <p class="price">$1.25</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/17.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">Jujutsu Kaisen</h6>
+                    <p class="price">$2.03</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/18.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">Attack on Titan</h6>
+                    <p class="price">$1.25</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cam I/19.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">Code Geass</h6>
+                    <p class="price">$4.59</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+        </section>
+
+        <section id="category II" class="page">
+            <h2 class="section-title">Cambodia Story</h2>
+            <div class="grid-container">
+               <div class="card">
+                    <img src="Cambodia Book/1.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿង មាលាដួងចិត្ត</h6>
+                    <p class="price">$1.59</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cambodia Book/2.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿង ផ្កាស្រពោន</h6>
+                    <p class="price">$1.00</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cambodia Book/3.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿង ទុំទាវ</h6>
+                    <p class="price">$2.59</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cambodia Book/4.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿង ធនញ្ជ័យ</h6>
+                    <p class="price">$1.00</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cambodia Book/5.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿង ព្រះអាទិត្យថ្មីរះលើផែនដីចាស់</h6>
+                    <p class="price">$3.00</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cambodia Book/6.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿង ថៅកែចិត្តចោរ</h6>
+                    <p class="price">$1.33</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cambodia Book/7.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿង ភូមិតិរិច្ឆាន</h6>
+                    <p class="price">$3.00</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cambodia Book/8.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿង តេជោយ៉ត</h6>
+                    <p class="price">$2.59</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cambodia Book/9.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿង សូផាត</h6>
+                    <p class="price">$2.99</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+
+                <div class="card">
+                    <img src="Cambodia Book/10.jpg" alt="Book Cover" class="card-img">
+                    <h6 style="font-size: small;">រឿង កុលាបបៃលិន</h6>
+                    <p class="price">$4.00</p>
+                    <button class="detail-btn">Details</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="justify-content-between nav-links" >
+        <div class="col-4 ml-5 " style="text-align: left;">
+            <h6 style="margin-left: 0.5cm; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ">Bank Payment</h6>
+            <img style="margin-left: 0.1cm; height: 200px;" src="bank/1.png" alt="">
+        </div>
+
+        <div class="col-4 ml-5">
+            <h6 style="text-align: left;font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ">Product Lists</h6>
+            <div style="font-size: small;">
+                <ul style="text-align: left;">
+                    <li>Knowledge for Children</li>
+                    <li>Meanga and Anime Novels</li>
+                    <li>Cambodia Story</li>
+                </ul>                
+            </div>
+        </div>
+
+         <div class="col-4 ml-5">
+            <h6 style="text-align: left;font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ">Contact</h6>
+            <div style="font-size: small;">
+                <ul style="text-align: left;">
+                    <li>Location: Phnom Penh, Cambodia</li>
+                    <li>Tel: +855 88 64 36 319</li>
+                    <li>Facebook</li>
+                    <li>Telegram</li>
+                    <li>WeChat</li>
+                    <li>WhatApp</li>
+                </ul>                
+            </div>
+        </div>
+        
+    </footer>
+    <footer style="background-color: #005a24;">
+        <p style="margin-top: 10px;">&copy; 2026 Cam Book All Right Reserved</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</body>
+</html>
+
+```

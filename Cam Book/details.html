@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Details Cam book</title>
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -1;
+            object-fit: cover;
+            opacity: 0.8; 
+        }
+
+        body {
+            color: #333;
+        }
+
+        header {
+            background: rgba(127, 179, 139, 0.95); 
+            padding: 3px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .cam{
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .nav-links {
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 900;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: 0.3s;
+            padding: 10px;
+        }
+
+        .nav-links li a:hover {
+            color: rgb(0, 0, 0);
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 5px;
+            transform: translateY(-3px);
+        }
+
+        .page{
+            padding: 60px 20px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.85);
+            margin: 30px auto;
+            max-width: 1200px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .title, .section-title {
+            font-size: 38px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #001c54;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+        }
+
+        .card, .team-card {
+            background: rgba(255, 255, 255, 0.157);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 5px rgba(8, 148, 127, 0.408);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: none;
+        }
+
+        .card:hover, .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+
+        .card-img, .team-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: #ffe66bb5;
+        }
+
+        .team-img {
+            height: 200px;
+            width: 200px;
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            display: block;
+        }
+
+        .description {
+            font-size: 14px;
+            color: #5b0000;
+            margin: 10px 0;
+            line-height: 1.5;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #005a24;
+            margin-bottom: 15px;
+        }
+
+        .position {
+            color: #cfd4a0;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .detail-btn {
+            background-color: #0f3891;
+            color: rgb(255, 255, 255);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .detail-btn:hover {
+            background-color: #007f0f;
+            color: #fff6f6;
+        }
+
+        footer {
+            background-color: rgba(0, 8, 114, 0.95);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+
+    body {
+      background-color: #fcfcfc;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #333;
+    }
+
+    .book-container {
+      background-color: #ffffff57;
+      border-radius: 20px;
+      padding: 2.5rem 1rem;
+    }
+    
+    .book-cover {
+      width: 100%;
+      max-width: 280px;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+      border-radius: 15px;
+    }
+
+    .book-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+    }
+
+    .author-avatar {
+      width: 45px;
+      height: 45px;
+      object-fit: cover;
+    }
+    
+    .author-name {
+      font-weight: 500;
+      color: #012d07;
+      font-size: 1rem;
+    }
+
+    .rating-badge {
+      border: 1px solid #48c6d4;
+      color: #48c6d4;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .star-rating {
+      color: #ffc107;
+      font-size: 0.9rem;
+    }
+    
+    .buyer {
+      color: #15ffb9;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    
+    .book-description {
+      font-size: 0.95rem;
+      color: #ffffff;
+      line-height: 1.7;
+    }
+    
+   
+
+    .metadata-row {
+      margin-bottom: 0.5rem;
+    }
+    
+    .metadata-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      width: 130px;
+      flex-shrink: 0;
+    }
+    
+    .metadata-value {
+      font-size: 0.9rem;
+      color: #ffffff;
+    }
+
+
+    .edition-btn {
+      border: 1px solid #e9ecef;
+      background: transparent;
+      border-radius: 40px;
+      padding: 4px 18px;
+      font-size: 0.85rem;
+      color: #ffffff;
+      margin-right: 10px;
+      margin-bottom: 5px;
+      transition: all 0.2s;
+    }
+    
+    .edition-btn.active {
+      background-color: #48c6d4;
+      color: white;
+      border-color: #48c6d4;
+    }
+
+    .btn-action-primary {
+      background-color: #48c6d4;
+      color: white;
+      border-radius: 25px;
+      padding: 10px 35px;
+      border: none;
+      font-weight: 500;
+      transition: background-color 0.2s;
+    }
+    
+    .btn-action-primary:hover {
+      background-color: #3bb3c0;
+      color: white;
+    }
+    
+    .btn-action-secondary {
+      background-color: rgb(16, 213, 92);
+      color: #024486;
+      border-radius: 25px;
+      padding: 10px 35px;
+      border: 1px solid #dee2e6;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    
+    .btn-action-secondary:hover {
+      border-color: #adb5bd;
+      color: #6c757d;
+    }
+  </style>
+</head>
+<body>
+
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="c:\Users\vthan\OneDrive\Desktop\Web Project\Menu\vdo_BG.mp4" type="video/mp4">
+    </video>
+
+    <header>
+        <div class="logo-container">
+            <h2>Cam Book</h2>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="file:///C:/Users/vthan/OneDrive/Desktop/Web%20Project/Cam%20Book/index.html#tales">Tales</a></li>
+                <li><a href="file:///C:/Users/vthan/OneDrive/Desktop/Web%20Project/Cam%20Book/index.html#category%20I">Category I</a></li>
+                <li><a href="file:///C:/Users/vthan/OneDrive/Desktop/Web%20Project/Cam%20Book/index.html#category%20II">Category II</a></li>
+                <li><a href="file:///C:/Users/vthan/OneDrive/Desktop/Web%20Project/Cam%20Book/about_us.html">About Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10 book-container">
+      <div class="row">
+        
+        <div class="col-md-4 mb-4 mb-md-0 d-flex justify-content-center align-items-start">
+          <img src="Cam I/1.jpg" alt="Make it Happen Cover" class="book-cover">
+        </div>
+        
+        <div class="col-md-8 pe-lg-5">
+          <h1 class="book-title mb-4">រឿង កូនល្អមិនច្រណែនគេ</h1>
+          
+          <div class="d-flex align-items-center mb-4">
+            <img src="Logo.png" alt="Lara Casey" class="rounded-circle author-avatar me-3">
+            <span class="author-name me-3">Mr.Vort Vuthan</span>
+            <span class="rating-badge">7.5</span>
+          </div>
+          
+          <div class="d-flex align-items-center mb-4">
+            <div class="star-rating me-4">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-regular fa-star-half-stroke"></i>
+            </div>
+            <div class="buyer">
+              <i><img src="OIP-removebg-preview.png" alt="" width="25px"></i> 7569
+            </div>
+          </div>
+          
+          <p class="book-description mb-4">
+            និពន្ធដោយ លោក វត វុធថាន់ / បោះពុម្ភឆ្នាំ2019 / ប្រភេទ រឿងនិទានអប់រំអត្តចរិតកុមារ          
+          </p>
+          
+          <div class="mb-4">
+            <div class="d-flex metadata-row">
+              <div class="metadata-label">PUBLISHER</div>
+              <div class="metadata-value">Cam Book</div>
+            </div>
+            
+            <div class="d-flex metadata-row">
+              <div class="metadata-label">LANGUAGE</div>
+              <div class="metadata-value">Khmer</div>
+            </div>
+            <div class="d-flex metadata-row">
+              <div class="metadata-label">PAGES</div>
+              <div class="metadata-value">100p</div>
+            </div>
+          </div>
+          
+          <div class="d-flex align-items-center mb-4 mt-4">
+            <div class="metadata-label mb-0">EDITION</div>
+            <div class="d-flex flex-wrap">
+              <button class="edition-btn active">Tales</button>
+              <button class="edition-btn">Category I</button>
+              <button class="edition-btn">Category II</button>
+            </div>
+          </div>
+          
+          <div class="d-flex gap-3 mt-5">
+            <button class="btn btn-action-primary">Favorite</button>
+            <a href="file:///C:/Users/vthan/OneDrive/Desktop/Web%20Project/Cam%20Book/Booking.html"><button class="btn btn-action-secondary">Buy Now</button></a>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ <footer class="justify-content-between nav-links mt-5" >
+        <div class="col-4 ml-5 " style="text-align: left;">
+            <h6 style="margin-left: 0.5cm; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ">Bank Payment</h6>
+            <img style="margin-left: 0.1cm; height: 200px;" src="bank/1.png" alt="">
+        </div>
+
+        <div class="col-4 ml-5">
+            <h6 style="text-align: left;font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ">Product Lists</h6>
+            <div style="font-size: small;">
+                <ul style="text-align: left;">
+                    <li>Knowledge for Children</li>
+                    <li>Meanga and Anime Novels</li>
+                    <li>Cambodia Story</li>
+                </ul>                
+            </div>
+        </div>
+
+         <div class="col-4 ml-5">
+            <h6 style="text-align: left;font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ">Contact</h6>
+            <div style="font-size: small;">
+                <ul style="text-align: left;">
+                    <li>Location: Phnom Penh, Cambodia</li>
+                    <li>Tel: +855 88 64 36 319</li>
+                    <li>Facebook</li>
+                    <li>Telegram</li>
+                    <li>WeChat</li>
+                    <li>WhatApp</li>
+                </ul>                
+            </div>
+        </div>
+        
+    </footer>
+    <footer style="background-color: #005a24;">
+        <p style="margin-top: 10px;">&copy; 2026 Cam Book All Right Reserved</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

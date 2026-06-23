@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cam Book</title>
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css" rel="stylesheet">
+        
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        #bg-video {
+            position: fixed;
+            top: 0;
+            left: 0;
+            min-width: 100%;
+            min-height: 100%;
+            z-index: -1;
+            object-fit: cover;
+            opacity: 0.8; 
+        }
+
+        body {
+            color: #333;
+        }
+
+        header {
+            background: rgba(127, 179, 139, 0.95); 
+            padding: 3px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .cam{
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 16px;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .nav-links {
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            list-style: none;
+            display: flex;
+            gap: 30px;
+            margin: 0;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 900;
+            font-size: 14px;
+            text-transform: uppercase;
+            transition: 0.3s;
+            padding: 10px;
+        }
+
+        .nav-links li a:hover {
+            color: rgb(0, 0, 0);
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 5px;
+            transform: translateY(-3px);
+        }
+
+        .page{
+            padding: 60px 20px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.85);
+            margin: 30px auto;
+            max-width: 1200px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+
+        .title, .section-title {
+            font-size: 38px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: #001c54;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+        }
+
+        .card, .team-card {
+            background: rgba(255, 255, 255, 0.157);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 5px rgba(8, 148, 127, 0.408);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: none;
+        }
+
+        .team-card1 {
+            background: rgba(8, 8, 8, 0.662);
+            color: #fff6f6;
+            padding: 20px;
+            box-shadow: 0 3px 5px rgba(8, 148, 127, 0.408);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 3px;
+        }
+
+        .card:hover, .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+        }
+
+        .card-img, .team-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: #ffe66bb5;
+        }
+
+        
+
+        .team-img {
+            height: 200px;
+            width: 200px;
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            display: block;
+        }
+
+        .position {
+            color: #080638;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        .detail-btn {
+            background-color: #0f3891;
+            color: rgb(255, 255, 255);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s ease;
+            width: 100%;
+        }
+
+        .detail-btn:hover {
+            background-color: #007f0f;
+            color: #fff6f6;
+        }
+
+        footer {
+            background-color: rgba(0, 8, 114, 0.95);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="c:\Users\vthan\OneDrive\Desktop\Web Project\Menu\vdo_BG.mp4" type="video/mp4">
+    </video>
+
+    <header>
+        <div class="logo-container">
+            <h2>Cam Book</h2>
+        </div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="file:///C:/Users/vthan/OneDrive/Desktop/Web%20Project/Cam%20Book/index.html#tales">Tales</a></li>
+                <li><a href="file:///C:/Users/vthan/OneDrive/Desktop/Web%20Project/Cam%20Book/index.html#category%20I">Category I</a></li>
+                <li><a href="file:///C:/Users/vthan/OneDrive/Desktop/Web%20Project/Cam%20Book/index.html#category%20II">Category II</a></li>
+                <li><a href="#about-us">About Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+           <section id="about-us" class="page">
+            <h2 class="section-title">About Us</h2>
+            <div class="grid-container">
+                
+                <div class="team-card">
+                    <img src="nang.jpg" alt="Team Member 1" class="team-img">
+                    <h3>Mr.Heng Somnang</h3>
+                    <p class="position">Project Manager</p>
+                </div>
+
+                <div class="team-card">
+                    <img src="Vuthan.jpg" alt="Team Member 2" class="team-img">
+                    <h3>Mr.Vort Vuthan</h3>
+                    <p class="position">Lead Developer</p>
+                </div>
+
+                <div class="team-card">
+                    <img src="rith.jpg" alt="Team Member 3" class="team-img">
+                    <h3>Mr.Ros Samreth</h3>
+                    <p class="position">UI/UX Designer</p>
+                </div>
+
+                <div class="team-card">
+                    <img src="yut.jpg" alt="Team Member 4" class="team-img">
+                    <h3>Mr. Yat Rayut</h3>
+                    <p class="position">CEO Project</p>
+                </div>               
+            </div>
+        </section>
+
+    </main>
+     <div class="team-card1 page">
+    <p style="text-align: left">ចក្ខុវិស័យអំណានរបស់ Cam Book៖ ការបណ្តុះស្មារតីស្រឡាញ់ការអានក្នុងយុគសម័យឌីជីថល
+នៅក្នុងយុគសម័យដែលបច្ចេកវិទ្យាកំពុងដើរតួនាទីយ៉ាងសំខាន់ក្នុងជីវិតប្រចាំថ្ងៃ Cam Book ដែលជាហាងលក់សៀវភៅអនឡាញឈានមុខគេ បានប្តេជ្ញាចិត្តយ៉ាងមុតមាំក្នុងការនាំយកពិភពនៃចំណេះដឹងមកដាក់ឱ្យកាន់តែខិតជិតដៃអ្នកអានគ្រប់រូប។ ចក្ខុវិស័យអំណានរបស់យើងមិនមែនត្រឹមតែជាការលក់សៀវភៅនោះទេ ប៉ុន្តែជាការចូលរួមចំណែកកសាង និងពង្រឹងវប្បធម៌នៃការអាននៅក្នុងសង្គម។
+
+ចក្ខុវិស័យចម្បងរបស់យើង
+ការពង្រីកវិសាលភាពនៃការអាន៖ យើងជឿជាក់ថា ចំណេះដឹងមិនគួរត្រូវបានកម្រិតដោយទីតាំងភូមិសាស្ត្រឡើយ។ ទោះជាអ្នកអានស្ថិតនៅទីក្រុង ឬតាមបណ្តាខេត្តនានា Cam Book មានគោលដៅធ្វើឱ្យសៀវភៅគ្រប់ប្រភេទអាចចូលទៅដល់ដៃរបស់ពួកគេបានយ៉ាងងាយស្រួល និងរហ័សតាមរយៈប្រព័ន្ធអនឡាញ។
+
+ការលើកកម្ពស់ស្នាដៃកូនខ្មែរ និងចំណេះដឹងអន្តរជាតិ៖ យើងផ្តល់តម្លៃខ្ពស់ចំពោះស្នាដៃរបស់អ្នកនិពន្ធក្នុងស្រុក ដើម្បីលើកស្ទួយអក្សរសាស្ត្រ និងវប្បធម៌ជាតិ ព្រមទាំងនាំចូលនូវសៀវភៅល្អៗពីជុំវិញពិភពលោក ដើម្បីពង្រីកការយល់ដឹងជាសាកលដល់អ្នកអាន។
+
+ការកសាងសហគមន៍អ្នកអាន៖ គោលដៅរបស់យើងគឺប្រែក្លាយ Cam Book ឱ្យទៅជាវេទិកាមួយដែលអ្នកស្រឡាញ់ការអានអាចស្វែងរកសៀវភៅដែលត្រូវនឹងចំណង់ចំណូលចិត្ត និងទទួលបានការណែនាំសៀវភៅល្អៗប្រកបដោយទំនុកចិត្ត។
+
+ការជំរុញការសិក្សាពេញមួយជីវិត (Lifelong Learning)៖ យើងចង់លើកទឹកចិត្តឱ្យយុវជន សិស្ស និស្សិត និងសាធារណជនទូទៅ ចាត់ទុកការអានជាទម្លាប់ប្រចាំថ្ងៃ និងជាគន្លឹះឆ្ពោះទៅរកការអភិវឌ្ឍសមត្ថភាពផ្ទាល់ខ្លួន។
+
+ការប្តេជ្ញាចិត្ត និងសកម្មភាពឆ្ពោះទៅមុខ
+ដើម្បីសម្រេចបាននូវចក្ខុវិស័យទាំងនេះ Cam Book តែងតែយកចិត្តទុកដាក់លើចំណុចសំខាន់ៗដូចជា៖
+
+គុណភាព និងជម្រើសសំបូរបែប៖ ផ្តល់ជូននូវជម្រើសសៀវភៅដែលមានគុណភាពខ្ពស់ រួមមានសៀវភៅអភិវឌ្ឍខ្លួន ធុរកិច្ច ប្រលោមលោក ទស្សនវិជ្ជា រូបវិទ្យា និងសៀវភៅសិក្សាគ្រប់កម្រិត។
+
+បទពិសោធន៍អតិថិជនដ៏ល្អឥតខ្ចោះ៖ បង្កើតប្រព័ន្ធបញ្ជាទិញដែលងាយស្រួលប្រើប្រាស់ ប្រព័ន្ធទូទាត់ប្រាក់ប្រកបដោយសុវត្ថិភាព និងសេវាកម្មដឹកជញ្ជូនរហ័សទាន់ចិត្តគ្រប់ទីកន្លែង។
+
+Cam Book សង្ឃឹមយ៉ាងមុតមាំថា រាល់ទំព័រសៀវភៅដែលត្រូវបានបើកអានដោយអតិថិជនរបស់យើង គឺជាជំពូកថ្មីមួយនៃការត្រួសត្រាយគំនិត និងការស្ថាបនាអនាគតដ៏ភ្លឺស្វាងសម្រាប់ខ្លួនឯង និងសង្គមជាតិ។ ការអានប្តូរគំនិត គំនិតប្តូរជីវិត!</p>
+                </div>
+    <footer class="justify-content-between nav-links mt-5" >
+        <div class="col-4 ml-5 " style="text-align: left;">
+            <h6 style="margin-left: 0.5cm; font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ">Bank Payment</h6>
+            <img style="margin-left: 0.1cm; height: 200px;" src="bank/1.png" alt="">
+        </div>
+
+        <div class="col-4 ml-5">
+            <h6 style="text-align: left;font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ">Product Lists</h6>
+            <div style="font-size: small;">
+                <ul style="text-align: left;">
+                    <li>Knowledge for Children</li>
+                    <li>Meanga and Anime Novels</li>
+                    <li>Cambodia Story</li>
+                </ul>                
+            </div>
+        </div>
+
+         <div class="col-4 ml-5">
+            <h6 style="text-align: left;font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif ">Contact</h6>
+            <div style="font-size: small;">
+                <ul style="text-align: left;">
+                    <li>Location: Phnom Penh, Cambodia</li>
+                    <li>Tel: +855 88 64 36 319</li>
+                    <li>Facebook</li>
+                    <li>Telegram</li>
+                    <li>WeChat</li>
+                    <li>WhatApp</li>
+                </ul>                
+            </div>
+        </div>
+        
+    </footer>
+    <footer style="background-color: #005a24;">
+        <p style="margin-top: 10px;">&copy; 2026 Cam Book All Right Reserved</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.2.1.slim.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</body>
+</html>
+
+```
